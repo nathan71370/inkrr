@@ -8,7 +8,8 @@ Neutral black and white, two typefaces, a single coloured element per app, and t
 
 [![CI](https://github.com/nathan71370/inkrr/actions/workflows/ci.yml/badge.svg)](https://github.com/nathan71370/inkrr/actions/workflows/ci.yml)
 [![MIT license](https://img.shields.io/badge/license-MIT-black)](LICENSE)
-[![Buy me a coffee](https://img.shields.io/badge/buy%20me%20a%20coffee-support-black?logo=buymeacoffee&logoColor=white)](https://buymeacoffee.com/AzRoDoRzA)
+
+<a href="https://buymeacoffee.com/AzRoDoRzA"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" height="40"></a>
 
 </div>
 
@@ -100,9 +101,9 @@ To release: bump `version` in `package.json`, run `npm run build`, commit, then 
 
 ## Support
 
-If this saves you some time, you can buy me a coffee:
+Inkrr is free and stays that way. If it is useful to you, you can buy me a coffee.
 
-[![Buy me a coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/AzRoDoRzA)
+<a href="https://buymeacoffee.com/AzRoDoRzA"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" height="48"></a>
 
 ## License
 
