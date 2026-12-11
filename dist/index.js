@@ -76,7 +76,8 @@ export function createLang(app) {
         set(lang) {
             current = lang;
             writeStored(key, lang);
-            document.documentElement.lang = lang;
+            if (hasDom())
+                document.documentElement.lang = lang;
             listeners.forEach((l) => l());
         },
         subscribe(listener) { listeners.add(listener); return () => { listeners.delete(listener); }; },

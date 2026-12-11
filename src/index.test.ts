@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import vm from 'node:vm';
-import { bootScript, resolveLang, resolveTheme, revealRadius } from './index.ts';
+import { bootScript, createLang, resolveLang, resolveTheme, revealRadius } from './index.ts';
 import { inkrr } from './vite.ts';
 
 test('theme: a stored choice wins, otherwise the device decides', () => {
@@ -59,4 +59,16 @@ test('vite plugin: one inline script at the end of head', () => {
   assert.equal(tag!.tag, 'script');
   assert.equal(tag!.injectTo, 'head');
   assert.match(tag!.children, /demo-theme/);
+});
+
+test('language store: works without a browser (tests, server rendering)', () => {
+  const lang = createLang('demo');
+  assert.equal(lang.get(), 'en');
+  let calls = 0;
+  const stop = lang.subscribe(() => { calls += 1; });
+  lang.set('fr');
+  assert.equal(lang.get(), 'fr');
+  stop();
+  lang.set('en');
+  assert.equal(calls, 1);
 });
