@@ -1,8 +1,26 @@
 {
   "name": "inkrr",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "A small design system for self-hosted web apps: neutral black and white, two typefaces, one coloured element, light/dark and French/English buttons.",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nathan71370/inkrr.git"
+  },
+  "homepage": "https://github.com/nathan71370/inkrr#readme",
+  "bugs": "https://github.com/nathan71370/inkrr/issues",
+  "keywords": [
+    "design-system",
+    "css",
+    "dark-mode",
+    "react",
+    "vite",
+    "self-hosted"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
   "type": "module",
   "engines": {
     "node": ">=22"
