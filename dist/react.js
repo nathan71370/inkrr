@@ -3,7 +3,8 @@ import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 //   <div className="top-tools"><LangToggle lang={lang} /><ThemeToggle theme={theme} lang={useLang(lang)} /></div>
 import { useId, useSyncExternalStore } from 'react';
 export const useTheme = (store) => useSyncExternalStore(store.subscribe, store.get, () => 'light');
-export const useLang = (store) => useSyncExternalStore(store.subscribe, store.get, () => 'en');
+// On the server the store answers too (a cookie-backed store knows the language there), so the label is right in the HTML.
+export const useLang = (store) => useSyncExternalStore(store.subscribe, store.get, store.get);
 const OTHER = {
     fr: { lang: 'en', label: 'Switch to English' },
     en: { lang: 'fr', label: 'Passer en français' },

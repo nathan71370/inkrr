@@ -4,7 +4,8 @@ import { useId, useSyncExternalStore } from 'react';
 import type { Lang, LangStore, Theme, ThemeStore } from './index.ts';
 
 export const useTheme = (store: ThemeStore): Theme => useSyncExternalStore(store.subscribe, store.get, () => 'light' as const);
-export const useLang = (store: LangStore): Lang => useSyncExternalStore(store.subscribe, store.get, () => 'en' as const);
+// On the server the store answers too (a cookie-backed store knows the language there), so the label is right in the HTML.
+export const useLang = (store: LangStore): Lang => useSyncExternalStore(store.subscribe, store.get, store.get);
 
 const OTHER: Record<Lang, { lang: Lang; label: string }> = {
   fr: { lang: 'en', label: 'Switch to English' },
