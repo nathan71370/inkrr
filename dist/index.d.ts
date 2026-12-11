@@ -24,7 +24,7 @@ export interface LangStore {
 export declare function createLang(app: string): LangStore;
 /**
  * The script to inline in <head>, after the theme-color metas: sets the theme (and the language unless
- * `lang` is false) before first paint. The Vite plugin (`design-maison/vite`) injects it for you.
+ * `lang` is false) before first paint. The Vite plugin (`inkrr/vite`) injects it for you.
  */
 export declare function bootScript(app: string, options?: {
     lang?: boolean;

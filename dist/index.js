@@ -84,7 +84,7 @@ export function createLang(app) {
 }
 /**
  * The script to inline in <head>, after the theme-color metas: sets the theme (and the language unless
- * `lang` is false) before first paint. The Vite plugin (`design-maison/vite`) injects it for you.
+ * `lang` is false) before first paint. The Vite plugin (`inkrr/vite`) injects it for you.
  */
 export function bootScript(app, options = {}) {
     const name = JSON.stringify(app).slice(1, -1).replace(/</g, '\\u003c');

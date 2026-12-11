@@ -1,12 +1,12 @@
 <div align="center">
 
-# design-maison
+# Inkrr
 
 **One look for a shelf of small self-hosted apps.**
 
 Neutral black and white, two typefaces, a single coloured element per app, and the two round header buttons: language and light/dark.
 
-[![CI](https://github.com/nathan71370/design-maison/actions/workflows/ci.yml/badge.svg)](https://github.com/nathan71370/design-maison/actions/workflows/ci.yml)
+[![CI](https://github.com/nathan71370/inkrr/actions/workflows/ci.yml/badge.svg)](https://github.com/nathan71370/inkrr/actions/workflows/ci.yml)
 [![MIT license](https://img.shields.io/badge/license-MIT-black)](LICENSE)
 [![Buy me a coffee](https://img.shields.io/badge/buy%20me%20a%20coffee-support-black?logo=buymeacoffee&logoColor=white)](https://buymeacoffee.com/AzRoDoRzA)
 
@@ -32,7 +32,7 @@ Neutral black and white, two typefaces, a single coloured element per app, and t
 The package is installed from a tag archive of this repository:
 
 ```sh
-npm install https://github.com/nathan71370/design-maison/archive/refs/tags/v0.1.0.tar.gz
+npm install https://github.com/nathan71370/inkrr/archive/refs/tags/v0.2.0.tar.gz
 ```
 
 ## Use
@@ -41,7 +41,7 @@ Stylesheet first, then your own screens:
 
 ```css
 /* src/index.css */
-@import 'design-maison/index.css';   /* fonts + base; or 'design-maison/base.css' alone */
+@import 'inkrr/index.css';   /* fonts + base; or 'inkrr/base.css' alone */
 
 /* The one marked element of this app: … */
 ```
@@ -50,9 +50,9 @@ Theme and language before first paint, with the Vite plugin (it inlines a small 
 
 ```ts
 // vite.config.ts
-import { designMaison } from 'design-maison/vite';
+import { inkrr } from 'inkrr/vite';
 
-export default defineConfig({ plugins: [react(), designMaison({ app: 'myapp' })] });
+export default defineConfig({ plugins: [react(), inkrr({ app: 'myapp' })] });
 ```
 
 Without Vite, inline the result of `bootScript('myapp')` yourself, after the `theme-color` metas.
@@ -60,8 +60,8 @@ Without Vite, inline the result of `bootScript('myapp')` yourself, after the `th
 The stores and the two buttons:
 
 ```tsx
-import { createLang, createTheme } from 'design-maison';
-import { LangToggle, ThemeToggle, useLang } from 'design-maison/react';
+import { createLang, createTheme } from 'inkrr';
+import { LangToggle, ThemeToggle, useLang } from 'inkrr/react';
 
 const theme = createTheme('myapp'); // kept under "myapp-theme"
 const lang = createLang('myapp');   // kept under "myapp-lang"
@@ -84,7 +84,7 @@ function Header() {
 - **Colour**: pure neutrals, never tinted. The main button is ink on paper. **One coloured element per app**, `--score` (yellow), on what matters most. The rest of the colour comes from the content.
 - **Type**: titles in Bricolage Grotesque 800, tight; text in Figtree 15 px; numbers in `tabular-nums`. The app name is written out in the title face (`.wordmark`), no logo.
 - **Shapes**: 10 px radius for fields and buttons, 14 px for rows, 16 px for blocks, 999 px for pills, 38 px circles for header tools. Blocks are flat `--surface`; hovering a field turns its border to `--ink`. Empty or "to do" is a dashed border.
-- **The touch**: the `--score` tag (`.sticker`) sits slightly askew, as if stuck on by hand. Once per screen element, nowhere else.
+- **The touch**: the `--score` tag (`.sticker`) sits slightly askew, as if stuck on by hand. Nowhere else.
 - **Motion**: short and useful, always off under `prefers-reduced-motion`.
 
 ## Development
@@ -106,4 +106,4 @@ If this saves you some time, you can buy me a coffee:
 
 ## License
 
-[MIT](LICENSE), nathan71370 and design-maison contributors. The fonts are under the SIL Open Font License.
+[MIT](LICENSE), nathan71370 and Inkrr contributors. The fonts are under the SIL Open Font License.

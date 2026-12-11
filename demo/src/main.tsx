@@ -1,9 +1,9 @@
 // A made-up app ("Pantry") showing every piece of the base. Also the source of the README screenshots.
 import { useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { createLang, createTheme } from 'design-maison';
-import { LangToggle, ThemeToggle, useLang } from 'design-maison/react';
-import 'design-maison/index.css';
+import { createLang, createTheme } from 'inkrr';
+import { LangToggle, ThemeToggle, useLang } from 'inkrr/react';
+import 'inkrr/index.css';
 import './demo.css';
 
 const theme = createTheme('pantry');

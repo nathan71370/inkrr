@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import vm from 'node:vm';
 import { bootScript, resolveLang, resolveTheme, revealRadius } from './index.ts';
-import { designMaison } from './vite.ts';
+import { inkrr } from './vite.ts';
 
 test('theme: a stored choice wins, otherwise the device decides', () => {
   assert.equal(resolveTheme('dark', false), 'dark');
@@ -55,7 +55,7 @@ test('boot script: a storage that throws falls back to the device', () => {
 });
 
 test('vite plugin: one inline script at the end of head', () => {
-  const [tag] = designMaison({ app: 'demo' }).transformIndexHtml();
+  const [tag] = inkrr({ app: 'demo' }).transformIndexHtml();
   assert.equal(tag!.tag, 'script');
   assert.equal(tag!.injectTo, 'head');
   assert.match(tag!.children, /demo-theme/);
