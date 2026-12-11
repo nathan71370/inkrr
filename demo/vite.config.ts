@@ -1,6 +1,6 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
-import { inkrr } from 'inkrr/vite';
+import { inkrr } from '@azrodorza/inkrr/vite';
 
 export default defineConfig({
   plugins: [react(), inkrr({ app: 'pantry' })],

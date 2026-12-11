@@ -1,6 +1,6 @@
 {
   "name": "@azrodorza/inkrr",
-  "version": "0.4.2",
+  "version": "0.4.3",
   "description": "A small design system for self-hosted web apps: neutral black and white, two typefaces, one coloured element, light/dark and French/English buttons.",
   "license": "MIT",
   "repository": {
@@ -18,8 +18,7 @@
     "self-hosted"
   ],
   "publishConfig": {
-    "access": "public",
-    "provenance": true
+    "access": "public"
   },
   "type": "module",
   "engines": {

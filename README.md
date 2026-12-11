@@ -30,11 +30,10 @@ Neutral black and white, two typefaces, a single coloured element per app, and t
 
 ## Install
 
-The package is published on npm as `@azrodorza/inkrr`. Installing it under the alias `inkrr` keeps the imports short
-(`import 'inkrr/index.css'`), as in every example below:
+The package is on npm as `@azrodorza/inkrr`:
 
 ```sh
-npm install inkrr@npm:@azrodorza/inkrr
+npm install @azrodorza/inkrr
 ```
 
 ## Use
@@ -43,7 +42,7 @@ Stylesheet first, then your own screens:
 
 ```css
 /* src/index.css */
-@import 'inkrr/index.css';   /* fonts + base; or 'inkrr/base.css' alone */
+@import '@azrodorza/inkrr/index.css';   /* fonts + base; or 'inkrr/base.css' alone */
 
 /* The one marked element of this app: … */
 ```
@@ -52,7 +51,7 @@ Theme and language before first paint, with the Vite plugin (it inlines a small 
 
 ```ts
 // vite.config.ts
-import { inkrr } from 'inkrr/vite';
+import { inkrr } from '@azrodorza/inkrr/vite';
 
 export default defineConfig({ plugins: [react(), inkrr({ app: 'myapp' })] });
 ```
@@ -62,8 +61,8 @@ Without Vite, inline the result of `bootScript('myapp')` yourself, after the `th
 The stores and the two buttons:
 
 ```tsx
-import { createLang, createTheme } from 'inkrr';
-import { LangToggle, ThemeToggle, useLang } from 'inkrr/react';
+import { createLang, createTheme } from '@azrodorza/inkrr';
+import { LangToggle, ThemeToggle, useLang } from '@azrodorza/inkrr/react';
 
 const theme = createTheme('myapp'); // kept under "myapp-theme"
 const lang = createLang('myapp');   // kept under "myapp-lang"
