@@ -30,10 +30,11 @@ Neutral black and white, two typefaces, a single coloured element per app, and t
 
 ## Install
 
-The package is installed from a tag archive of this repository:
+The package is published on npm as `@azrodorza/inkrr`. Installing it under the alias `inkrr` keeps the imports short
+(`import 'inkrr/index.css'`), as in every example below:
 
 ```sh
-npm install https://github.com/nathan71370/inkrr/archive/refs/tags/v0.4.0.tar.gz
+npm install inkrr@npm:@azrodorza/inkrr
 ```
 
 ## Use
