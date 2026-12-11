@@ -33,7 +33,7 @@ Neutral black and white, two typefaces, a single coloured element per app, and t
 The package is installed from a tag archive of this repository:
 
 ```sh
-npm install https://github.com/nathan71370/inkrr/archive/refs/tags/v0.3.0.tar.gz
+npm install https://github.com/nathan71370/inkrr/archive/refs/tags/v0.4.0.tar.gz
 ```
 
 ## Use

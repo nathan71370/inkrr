@@ -1,6 +1,6 @@
 {
   "name": "inkrr",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "A small design system for self-hosted web apps: neutral black and white, two typefaces, one coloured element, light/dark and French/English buttons.",
   "license": "MIT",
   "type": "module",
