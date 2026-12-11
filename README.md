@@ -80,6 +80,22 @@ function Header() {
 
 `lang.get()`, `lang.set('fr')` and `lang.subscribe(fn)` are there for your own dictionary code; `theme` has the same three.
 
+## Without a bundler
+
+For server-rendered pages with no build step, the package ships a ready-made stylesheet (fonts next to it) and the plain ES module. Serve `node_modules/inkrr/standalone` and `node_modules/inkrr/dist` as static folders, then:
+
+```html
+<script>/* the output of bootScript('myapp', { lang: false }), inlined by the server */</script>
+<link rel="stylesheet" href="/inkrr/standalone/inkrr.css">
+<button class="theme-toggle" id="theme" type="button"></button>
+<script type="module">
+  import { createTheme, bindThemeToggle } from '/inkrr/dist/index.js';
+  bindThemeToggle(createTheme('myapp'), document.getElementById('theme'));
+</script>
+```
+
+`bindLangToggle(createLang('myapp'), button)` does the same for a `<button class="lang-toggle">`.
+
 ## The rules
 
 - **Colour**: pure neutrals, never tinted. The main button is ink on paper. **One coloured element per app**, `--score` (yellow), on what matters most. The rest of the colour comes from the content.
@@ -93,7 +109,7 @@ function Header() {
 ```sh
 npm install
 npm test            # node --test
-npm run build       # writes dist/, which is committed
+npm run build       # writes dist/ and standalone/, which are committed
 cd demo && npm install && npm run dev   # the specimen page
 ```
 

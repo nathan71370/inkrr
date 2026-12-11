@@ -1,4 +1,4 @@
-# Types, tests, and a check that the committed dist/ matches the sources
+# Types, tests, and a check that the committed dist/ and standalone/ match the sources
 # (apps install this package straight from a tag archive, so dist/ must be up to date).
 name: CI
 
@@ -22,4 +22,4 @@ jobs:
       - run: npm test
       - run: npm run build
       - name: dist/ is up to date
-        run: git diff --exit-code -- dist
+        run: git diff --exit-code -- dist standalone

@@ -29,3 +29,15 @@ export declare function createLang(app: string): LangStore;
 export declare function bootScript(app: string, options?: {
     lang?: boolean;
 }): string;
+/** The sun/moon drawing of the theme button, for pages written without React. */
+export declare const THEME_ICON: string;
+/**
+ * Without React: turns a plain `<button class="theme-toggle">` into the theme button (drawing, state, click).
+ * Pass `labels` for a page in another language than French or English. Returns a function that unbinds it.
+ */
+export declare function bindThemeToggle(store: ThemeStore, button: HTMLElement, options?: {
+    lang?: Lang;
+    labels?: Record<Theme, string>;
+}): () => void;
+/** Without React: turns a plain `<button class="lang-toggle">` into the language button. Returns a function that unbinds it. */
+export declare function bindLangToggle(store: LangStore, button: HTMLElement): () => void;

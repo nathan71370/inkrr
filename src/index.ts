@@ -116,3 +116,57 @@ export function bootScript(app: string, options: { lang?: boolean } = {}): strin
     `document.documentElement.lang=l;`;
   return `(function(){${theme}${options.lang === false ? '' : lang}})();`;
 }
+
+const THEME_LABELS: Record<Lang, Record<Theme, string>> = {
+  fr: { dark: 'Passer en sombre', light: 'Passer en clair' },
+  en: { dark: 'Switch to dark', light: 'Switch to light' },
+};
+
+/** The sun/moon drawing of the theme button, for pages written without React. */
+export const THEME_ICON =
+  '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><mask id="inkrr-theme-bite"><rect width="24" height="24" fill="#fff"/>' +
+  '<circle class="theme-bite" cx="24" cy="4" r="7" fill="#000"/></mask>' +
+  '<circle class="theme-disc" cx="12" cy="12" r="5" fill="currentColor" mask="url(#inkrr-theme-bite)"/>' +
+  '<g class="theme-rays" stroke="currentColor" stroke-width="2" stroke-linecap="round">' +
+  '<path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g></svg>';
+
+/**
+ * Without React: turns a plain `<button class="theme-toggle">` into the theme button (drawing, state, click).
+ * Pass `labels` for a page in another language than French or English. Returns a function that unbinds it.
+ */
+export function bindThemeToggle(store: ThemeStore, button: HTMLElement, options: { lang?: Lang; labels?: Record<Theme, string> } = {}): () => void {
+  const labels = options.labels ?? THEME_LABELS[options.lang ?? 'en'];
+  if (!button.querySelector('svg')) button.innerHTML = THEME_ICON;
+  const paint = (): void => {
+    const now = store.get();
+    const label = labels[now === 'dark' ? 'light' : 'dark'];
+    button.dataset.themeNow = now;
+    button.setAttribute('aria-label', label);
+    button.title = label;
+  };
+  const click = (): void => {
+    const b = button.getBoundingClientRect();
+    store.set(store.get() === 'dark' ? 'light' : 'dark', { x: b.left + b.width / 2, y: b.top + b.height / 2 });
+  };
+  paint();
+  button.addEventListener('click', click);
+  const stop = store.subscribe(paint);
+  return () => { button.removeEventListener('click', click); stop(); };
+}
+
+/** Without React: turns a plain `<button class="lang-toggle">` into the language button. Returns a function that unbinds it. */
+export function bindLangToggle(store: LangStore, button: HTMLElement): () => void {
+  const paint = (): void => {
+    const now = store.get();
+    const label = now === 'fr' ? 'Switch to English' : 'Passer en français';
+    button.textContent = now.toUpperCase();
+    button.lang = now === 'fr' ? 'en' : 'fr';
+    button.setAttribute('aria-label', label);
+    button.title = label;
+  };
+  const click = (): void => store.set(store.get() === 'fr' ? 'en' : 'fr');
+  paint();
+  button.addEventListener('click', click);
+  const stop = store.subscribe(paint);
+  return () => { button.removeEventListener('click', click); stop(); };
+}
