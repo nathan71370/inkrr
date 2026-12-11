@@ -62,7 +62,7 @@ function App() {
             </div>
             <ul className="demo-list">
               {t.items.map(([name, meta], i) => (
-                <li key={name} className="block demo-row">
+                <li key={name} className="surface-block demo-row">
                   <div><strong>{name}</strong><p className="muted">{meta}</p></div>
                   <span className="sticker">{SCORES[i]}</span>
                 </li>
@@ -70,7 +70,7 @@ function App() {
               <li className="demo-dashed muted">{t.empty}</li>
             </ul>
           </div>
-          <form className="block form demo-form" onSubmit={(e) => e.preventDefault()}>
+          <form className="surface-block form demo-form" onSubmit={(e) => e.preventDefault()}>
             <h3>{t.sheet}</h3>
             <label><span>{t.name}</span><input className="field" defaultValue={t.items[0]![0]} /></label>
             <div className="form-row">

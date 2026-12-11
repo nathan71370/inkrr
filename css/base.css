@@ -117,7 +117,7 @@ a.nav-me:hover, a.nav-me[aria-current='page'] { color: var(--ink); background: v
 .sheet-close { position: absolute; top: 14px; right: 14px; display: grid; place-items: center; width: 36px; height: 36px; border: 0; border-radius: 50%; background: var(--surface); }
 .sheet-head { padding-right: 40px; }
 .sheet-head h2 { font: 800 24px/1.1 var(--display); letter-spacing: -0.02em; font-stretch: 85%; margin-bottom: 6px; }
-.sheet h3, .block h3 { font: 700 15px var(--display); margin-bottom: 10px; }
+.sheet h3, .surface-block h3 { font: 700 15px var(--display); margin-bottom: 10px; }
 .textarea { resize: vertical; min-height: 96px; }
 .review { white-space: pre-wrap; }
 .summary { font-size: 14px; }
@@ -150,7 +150,7 @@ a.nav-me:hover, a.nav-me[aria-current='page'] { color: var(--ink); background: v
 .empty { display: grid; gap: 12px; justify-items: center; padding: 72px 16px; text-align: center; }
 .empty.full { height: 100%; align-content: center; }
 .toast { position: fixed; z-index: 40; left: 50%; bottom: 24px; transform: translateX(-50%); max-width: calc(100vw - 32px); padding: 12px 18px; border-radius: 12px; background: var(--ink); color: var(--paper); font-weight: 500; box-shadow: var(--shadow); }
-.block { padding: 20px; border-radius: 16px; background: var(--surface); }
+.surface-block { padding: 20px; border-radius: 16px; background: var(--surface); }
 .note { padding: 12px 14px; border-radius: 10px; background: var(--sunk); font-size: 14px; }
 
 /* ---- phone: bottom tab bar ---- */

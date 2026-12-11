@@ -33,7 +33,7 @@ Neutral black and white, two typefaces, a single coloured element per app, and t
 The package is installed from a tag archive of this repository:
 
 ```sh
-npm install https://github.com/nathan71370/inkrr/archive/refs/tags/v0.2.2.tar.gz
+npm install https://github.com/nathan71370/inkrr/archive/refs/tags/v0.3.0.tar.gz
 ```
 
 ## Use
@@ -84,7 +84,7 @@ function Header() {
 
 - **Colour**: pure neutrals, never tinted. The main button is ink on paper. **One coloured element per app**, `--score` (yellow), on what matters most. The rest of the colour comes from the content.
 - **Type**: titles in Bricolage Grotesque 800, tight; text in Figtree 15 px; numbers in `tabular-nums`. The app name is written out in the title face (`.wordmark`), no logo.
-- **Shapes**: 10 px radius for fields and buttons, 14 px for rows, 16 px for blocks, 999 px for pills, 38 px circles for header tools. Blocks are flat `--surface`; hovering a field turns its border to `--ink`. Empty or "to do" is a dashed border.
+- **Shapes**: 10 px radius for fields and buttons, 14 px for rows, 16 px for blocks, 999 px for pills, 38 px circles for header tools. Blocks are flat `--surface` (class `.surface-block`, named `.block` before 0.3.0, which collided with the `block` display utility of Tailwind); hovering a field turns its border to `--ink`. Empty or "to do" is a dashed border.
 - **The touch**: the `--score` tag (`.sticker`) sits slightly askew, as if stuck on by hand. Nowhere else.
 - **Motion**: short and useful, always off under `prefers-reduced-motion`.
 
