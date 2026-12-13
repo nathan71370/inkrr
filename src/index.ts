@@ -2,6 +2,8 @@
 // With no choice made, both follow the device; a choice is kept on the device (localStorage).
 // `bootScript` does the same computation before first paint, so the page never flashes the wrong colour.
 
+export * from './date.ts';
+
 export type Theme = 'light' | 'dark';
 export type Lang = 'fr' | 'en';
 

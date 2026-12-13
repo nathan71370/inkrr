@@ -21,8 +21,9 @@ Neutral black and white, two typefaces, a single coloured element per app, and t
 - **Light and dark**: follows the device until a choice is made, keeps the choice on the device, and is set before first paint so the page never flashes the wrong colour. The new colour grows as a circle from the button.
 - **French and English**: same rule (device first, then the stored choice), with a button that shows the current language and switches to the other in one click.
 - **Both buttons side by side**: `LangToggle` then `ThemeToggle`, in `.top-tools`, on every app.
+- **A date field**: `DateField` shows and takes dates day first (dd/mm/yyyy) whatever the browser's own locale says, with a calendar in the theme that comes up from the bottom on a phone. Same value as `<input type="date">`, an ISO date.
 - **Fonts included**: Bricolage Grotesque for titles, Figtree for text, self-hosted through Fontsource.
-- **No framework needed** for the stylesheet and the stores; the two buttons are React components.
+- **No framework needed** for the stylesheet and the stores; the two buttons and the date field are React components, each with a plain `bind…` twin.
 
 | Dark | Phone |
 | --- | --- |
@@ -80,6 +81,18 @@ function Header() {
 
 `lang.get()`, `lang.set('fr')` and `lang.subscribe(fn)` are there for your own dictionary code; `theme` has the same three.
 
+### Date field
+
+In place of `<input type="date">`, whose format follows the browser and not the page:
+
+```tsx
+import { DateField } from '@azrodorza/inkrr/react';
+
+<label><span>Bought on</span><DateField value={day} onChange={setDay} lang={current} /></label>
+```
+
+`value` is an ISO date (`2026-12-13`) or `''`, as with the native field. `min` and `max` are ISO dates too, `required` removes "Clear" from the calendar, and `name` (with `defaultValue` instead of `value`) posts the ISO date from a plain form. Typing sets the slashes by itself; a click on the month's name goes to the months, then the years. Arrow keys move in the calendar, Enter picks, Escape closes.
+
 ## Without a bundler
 
 For server-rendered pages with no build step, the package ships a ready-made stylesheet (fonts next to it) and the plain ES module. Serve `node_modules/inkrr/standalone` and `node_modules/inkrr/dist` as static folders, then:
@@ -94,7 +107,7 @@ For server-rendered pages with no build step, the package ships a ready-made sty
 </script>
 ```
 
-`bindLangToggle(createLang('myapp'), button)` does the same for a `<button class="lang-toggle">`.
+`bindLangToggle(createLang('myapp'), button)` does the same for a `<button class="lang-toggle">`, and `bindDateField(span, { value, lang, name, onChange })` turns an empty `<span>` into the date field (it returns `update` and `destroy`).
 
 ## The rules
 

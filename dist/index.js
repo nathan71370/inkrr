@@ -1,6 +1,7 @@
 // Light/dark theme and French/English language, without any framework.
 // With no choice made, both follow the device; a choice is kept on the device (localStorage).
 // `bootScript` does the same computation before first paint, so the page never flashes the wrong colour.
+export * from './date.js';
 const PAPER = { light: '#ffffff', dark: '#000000' };
 export function resolveTheme(stored, systemDark) {
     return stored === 'light' || stored === 'dark' ? stored : systemDark ? 'dark' : 'light';

@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { createLang, createTheme } from '@azrodorza/inkrr';
-import { LangToggle, ThemeToggle, useLang } from '@azrodorza/inkrr/react';
+import { DateField, LangToggle, ThemeToggle, useLang } from '@azrodorza/inkrr/react';
 import '@azrodorza/inkrr/index.css';
 import './demo.css';
 
@@ -12,13 +12,13 @@ const lang = createLang('pantry');
 const TEXT = {
   en: {
     nav: ['Shelves', 'Shopping', 'Recipes'], title: 'Shelves', search: 'Search the pantry', all: 'Everything', low: 'Running low', spices: 'Spices', jars: 'Jars',
-    count: '5 items', add: 'Add an item', cancel: 'Cancel', empty: 'Nothing on this shelf yet', sheet: 'New item', name: 'Name', shelf: 'Shelf', qty: 'Quantity', note: 'Note',
+    count: '5 items', add: 'Add an item', cancel: 'Cancel', empty: 'Nothing on this shelf yet', sheet: 'New item', name: 'Name', shelf: 'Shelf', qty: 'Quantity', opened: 'Opened on', note: 'Note',
     week: 'Week', month: 'Month', year: 'Year', rating: 'Rating', saved: 'Saved to the pantry',
     items: [['Smoked paprika', 'Spices · opened in March'], ['Chickpeas', 'Jars · 3 left'], ['Basmati rice', 'Dry goods · 2 kg'], ['Olive oil', 'Bottles · half full'], ['Oat flakes', 'Dry goods · 1 left']],
   },
   fr: {
     nav: ['Étagères', 'Courses', 'Recettes'], title: 'Étagères', search: 'Chercher dans le garde-manger', all: 'Tout', low: 'Bientôt vide', spices: 'Épices', jars: 'Bocaux',
-    count: '5 produits', add: 'Ajouter un produit', cancel: 'Annuler', empty: 'Rien sur cette étagère pour l’instant', sheet: 'Nouveau produit', name: 'Nom', shelf: 'Étagère', qty: 'Quantité', note: 'Note',
+    count: '5 produits', add: 'Ajouter un produit', cancel: 'Annuler', empty: 'Rien sur cette étagère pour l’instant', sheet: 'Nouveau produit', name: 'Nom', shelf: 'Étagère', qty: 'Quantité', opened: 'Ouvert le', note: 'Note',
     week: 'Semaine', month: 'Mois', year: 'Année', rating: 'Note', saved: 'Rangé dans le garde-manger',
     items: [['Paprika fumé', 'Épices · ouvert en mars'], ['Pois chiches', 'Bocaux · il en reste 3'], ['Riz basmati', 'Épicerie · 2 kg'], ['Huile d’olive', 'Bouteilles · à moitié'], ['Flocons d’avoine', 'Épicerie · il en reste 1']],
   },
@@ -31,6 +31,7 @@ function App() {
   const t = TEXT[l];
   const [seg, setSeg] = useState(1);
   const [chip, setChip] = useState(0);
+  const [opened, setOpened] = useState('2026-03-14');
   return (
     <div className="shell">
       <nav className="nav" aria-label="Main">
@@ -77,6 +78,7 @@ function App() {
               <label className="select"><span>{t.shelf}</span><select defaultValue="s"><option value="s">{t.spices}</option><option>{t.jars}</option></select></label>
               <label><span>{t.qty}</span><input className="field" defaultValue="1" inputMode="numeric" /></label>
             </div>
+            <label><span>{t.opened}</span><DateField value={opened} onChange={setOpened} lang={l} /></label>
             <fieldset>
               <legend>{t.rating}</legend>
               <div className="rating">

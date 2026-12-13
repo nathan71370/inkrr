@@ -201,3 +201,46 @@ button.sticker:hover { transform: rotate(0deg) scale(1.06); }
 .pop h2 { font: 800 20px/1.15 var(--display); }
 @keyframes pop { from { transform: scale(0.96); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .pop { animation: none; } }
+
+/* ---- date field: day first, calendar in the theme (bindDateField, or DateField in React) ---- */
+.date-field { position: relative; display: block; }
+.form label > span.date-field { font-size: inherit; font-weight: inherit; color: inherit; }
+.date-field .field { padding-right: 44px; font-variant-numeric: tabular-nums; }
+.date-field .field[aria-invalid='true'] { border-color: var(--danger); }
+.date-open { position: absolute; top: 1px; right: 1px; bottom: 1px; display: grid; place-items: center; width: 42px; padding: 0; border: 0; border-radius: 9px; background: none; color: var(--muted); }
+.date-open:hover, .date-field:focus-within .date-open { color: var(--ink); }
+.date-open:disabled { cursor: default; opacity: 0.5; }
+.date-pop-wrap { position: fixed; inset: 0; z-index: 35; pointer-events: none; }
+.date-scrim { display: none; }
+.date-pop { position: absolute; pointer-events: auto; width: 300px; padding: 12px; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); box-shadow: var(--shadow); animation: pop 0.16s ease-out; user-select: none; }
+.date-head { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; }
+.date-title { margin-right: auto; padding: 6px 8px; border: 0; border-radius: 8px; background: none; font: 800 18px/1.1 var(--display); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.date-title:hover:enabled { background: var(--surface); }
+.date-title:disabled { cursor: default; }
+.date-nav { display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: var(--surface); }
+.date-nav:hover { background: var(--sunk); }
+.date-week, .date-days { display: grid; grid-template-columns: repeat(7, 1fr); }
+.date-week span { padding: 4px 0 6px; text-align: center; font-size: 12px; font-weight: 600; color: var(--muted); }
+.date-day { display: grid; place-items: center; aspect-ratio: 1; padding: 0; border: 0; border-radius: 50%; background: none; font-weight: 500; font-variant-numeric: tabular-nums; }
+.date-day:hover:enabled { background: var(--surface); }
+.date-day[data-outside] { color: var(--muted); }
+.date-day[data-today] { box-shadow: inset 0 0 0 1.5px var(--ink); }
+.date-day[aria-pressed='true'], .date-day[aria-pressed='true']:hover { background: var(--ink); color: var(--paper); font-weight: 700; }
+.date-day[data-cursor] { outline: 2px solid var(--action); outline-offset: 2px; }
+.date-day:disabled { cursor: default; opacity: 0.3; }
+.date-cells { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.date-cell { padding: 13px 0; border: 0; border-radius: 10px; background: var(--surface); font-weight: 600; font-variant-numeric: tabular-nums; }
+.date-cell:hover { background: var(--sunk); }
+.date-cell[aria-pressed='true'], .date-cell[aria-pressed='true']:hover { background: var(--ink); color: var(--paper); }
+.date-foot { display: flex; justify-content: space-between; gap: 12px; margin-top: 10px; padding: 10px 6px 2px; border-top: 1px solid var(--line); }
+.date-foot .link:disabled { cursor: default; opacity: 0.4; }
+@media (max-width: 760px) {
+  /* On a phone the calendar comes up from the bottom, over a scrim. */
+  .date-pop-wrap { pointer-events: auto; }
+  .date-scrim { display: block; position: absolute; inset: 0; background: rgb(0 0 0 / 0.55); }
+  .date-pop { left: 0; right: 0; bottom: 0; width: auto; padding: 16px max(16px, calc(50% - 190px)) calc(16px + env(safe-area-inset-bottom)); border: 0; border-top: 1px solid var(--line); border-radius: 18px 18px 0 0; animation: date-rise 0.18s ease-out; }
+  .date-day { font-size: 16px; max-height: 46px; justify-self: center; height: 46px; }
+  .date-foot { padding-top: 14px; }
+}
+@keyframes date-rise { from { transform: translateY(24px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .date-pop { animation: none; } }
