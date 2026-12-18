@@ -1,4 +1,4 @@
-import type { Lang, LangStore, Theme, ThemeStore } from './index.ts';
+import type { Lang, LangStore, SelectOption, Theme, ThemeStore } from './index.ts';
 export declare const useTheme: (store: ThemeStore) => Theme;
 export declare const useLang: (store: LangStore) => Lang;
 /** Language button: shows the current language, one click switches to the other. Its label is in the other language. */
@@ -33,3 +33,24 @@ export interface DateFieldProps {
  * and the calendar is in the theme. Same value as the native field, an ISO date or ''.
  */
 export declare function DateField({ value, defaultValue, onChange, lang, min, max, name, id, required, disabled, className, 'aria-label': label }: DateFieldProps): import("react").JSX.Element;
+export interface SelectProps {
+    options: readonly SelectOption[];
+    /** The value of one of the options. Leave it out (and use `defaultValue`) for a field the form reads by `name`. */
+    value?: string;
+    defaultValue?: string;
+    onChange?: (value: string) => void;
+    /** Shown while the value is none of the options. */
+    placeholder?: string;
+    /** Posts the value under that name (a hidden input). */
+    name?: string;
+    id?: string;
+    disabled?: boolean;
+    className?: string;
+    'aria-label'?: string;
+    'aria-labelledby'?: string;
+}
+/**
+ * Drop-down list in place of `<select>`: the closed field looks the same, the open list is drawn in the theme
+ * instead of by the browser. Same value as the native field, the string of the chosen option.
+ */
+export declare function Select({ options, value, defaultValue, onChange, placeholder, name, id, disabled, className, 'aria-label': label, 'aria-labelledby': labelledBy }: SelectProps): import("react").JSX.Element;

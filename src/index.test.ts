@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import vm from 'node:vm';
-import { addDays, addMonths, bootScript, createLang, formatDisplay, maskDate, monthGrid, parseDisplay, parseIso, resolveLang, resolveTheme, revealRadius } from './index.ts';
+import { addDays, addMonths, bootScript, createLang, formatDisplay, maskDate, monthGrid, parseDisplay, parseIso, resolveLang, resolveTheme, revealRadius, edgeOption, stepOption, typeAhead } from './index.ts';
 import { inkrr } from './vite.ts';
 
 test('theme: a stored choice wins, otherwise the device decides', () => {
@@ -117,4 +117,33 @@ test('date: a month is six weeks starting on a Monday', () => {
   assert.equal(grid[1]!.iso, '2026-12-01');
   assert.equal(grid[41]!.iso, '2027-01-10');
   assert.equal(monthGrid(2027, 2)[0]!.iso, '2027-02-01');
+});
+
+const SHELVES = [
+  { value: 'b', label: 'Backlog' },
+  { value: 't', label: 'À faire' },
+  { value: 'x', label: 'Archive', disabled: true },
+  { value: 'd', label: 'En cours' },
+  { value: 'e', label: 'Épices' },
+];
+
+test('select: the arrows skip what cannot be picked and stop at the ends', () => {
+  assert.equal(stepOption(SHELVES, 1, 1), 3);
+  assert.equal(stepOption(SHELVES, 3, -1), 1);
+  assert.equal(stepOption(SHELVES, 4, 1), 4);
+  assert.equal(stepOption(SHELVES, 0, -1), 0);
+  assert.equal(edgeOption(SHELVES, 1), 0);
+  assert.equal(edgeOption(SHELVES, -1), 4);
+  assert.equal(edgeOption([{ value: 'x', label: 'x', disabled: true }], 1), -1);
+});
+
+test('select: typing goes to the option that starts with it, accents and case aside', () => {
+  assert.equal(typeAhead(SHELVES, 'a', -1), 1); // "À faire", not the disabled "Archive"
+  assert.equal(typeAhead(SHELVES, 'e', 0), 3);
+  assert.equal(typeAhead(SHELVES, 'e', 3), 4); // the same letter again moves on
+  assert.equal(typeAhead(SHELVES, 'ee', 3), 4);
+  assert.equal(typeAhead(SHELVES, 'e', 4), 3); // and wraps round
+  assert.equal(typeAhead(SHELVES, 'ep', 3), 4); // a word narrows it down
+  assert.equal(typeAhead(SHELVES, 'en c', 3), 3);
+  assert.equal(typeAhead(SHELVES, 'z', 0), -1);
 });

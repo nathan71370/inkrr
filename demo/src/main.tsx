@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { createLang, createTheme } from '@azrodorza/inkrr';
-import { DateField, LangToggle, ThemeToggle, useLang } from '@azrodorza/inkrr/react';
+import { DateField, LangToggle, Select, ThemeToggle, useLang } from '@azrodorza/inkrr/react';
 import '@azrodorza/inkrr/index.css';
 import './demo.css';
 
@@ -32,6 +32,7 @@ function App() {
   const [seg, setSeg] = useState(1);
   const [chip, setChip] = useState(0);
   const [opened, setOpened] = useState('2026-03-14');
+  const [shelf, setShelf] = useState('s');
   return (
     <div className="shell">
       <nav className="nav" aria-label="Main">
@@ -75,7 +76,7 @@ function App() {
             <h3>{t.sheet}</h3>
             <label><span>{t.name}</span><input className="field" defaultValue={t.items[0]![0]} /></label>
             <div className="form-row">
-              <label className="select"><span>{t.shelf}</span><select defaultValue="s"><option value="s">{t.spices}</option><option>{t.jars}</option></select></label>
+              <label><span>{t.shelf}</span><Select value={shelf} onChange={setShelf} options={[{ value: 's', label: t.spices }, { value: 'j', label: t.jars }, { value: 'f', label: t.low, disabled: true }]} /></label>
               <label><span>{t.qty}</span><input className="field" defaultValue="1" inputMode="numeric" /></label>
             </div>
             <label><span>{t.opened}</span><DateField value={opened} onChange={setOpened} lang={l} /></label>

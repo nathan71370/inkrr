@@ -3,6 +3,7 @@
 // `bootScript` does the same computation before first paint, so the page never flashes the wrong colour.
 
 export * from './date.ts';
+export * from './select.ts';
 
 export type Theme = 'light' | 'dark';
 export type Lang = 'fr' | 'en';
