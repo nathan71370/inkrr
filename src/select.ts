@@ -7,6 +7,8 @@ export interface SelectOption {
   value: string;
   label: string;
   disabled?: boolean;
+  /** Heading shown above the first of the consecutive options that share it, like <optgroup>. */
+  group?: string;
 }
 
 /** Index of the next option that can be picked from `from` in that direction, or `from` when there is none. */
@@ -139,7 +141,7 @@ export function bindSelect(host: HTMLElement, options: SelectOptions = {}): Sele
     const pop = wrap.lastElementChild as HTMLElement;
     const label = opener.getAttribute('aria-label') ?? opener.getAttribute('aria-labelledby');
     if (label) pop.setAttribute(opener.hasAttribute('aria-label') ? 'aria-label' : 'aria-labelledby', label);
-    pop.replaceChildren(...list().map((option, i) => {
+    pop.replaceChildren(...list().flatMap((option, i) => {
       const item = document.createElement('li');
       item.className = 'select-option';
       item.id = `${uid}-${i}`;
@@ -152,12 +154,17 @@ export function bindSelect(host: HTMLElement, options: SelectOptions = {}): Sele
       text.textContent = option.label;
       item.append(text);
       if (option.value === value) item.insertAdjacentHTML('beforeend', CHECK);
-      return item;
+      if (!option.group || option.group === list()[i - 1]?.group) return [item];
+      const heading = document.createElement('li');
+      heading.className = 'select-group';
+      heading.setAttribute('role', 'presentation');
+      heading.textContent = option.group;
+      return [heading, item];
     }));
     if (cursor >= 0) {
       opener.setAttribute('aria-activedescendant', `${uid}-${cursor}`);
       // Keeps the option under the keys in sight without moving the page (the list is the only thing that scrolls).
-      const item = pop.children[cursor] as HTMLElement;
+      const item = pop.querySelector<HTMLElement>(`[data-index="${cursor}"]`)!;
       if (item.offsetTop < pop.scrollTop) pop.scrollTop = item.offsetTop;
       else if (item.offsetTop + item.offsetHeight > pop.scrollTop + pop.clientHeight) pop.scrollTop = item.offsetTop + item.offsetHeight - pop.clientHeight;
     } else opener.removeAttribute('aria-activedescendant');

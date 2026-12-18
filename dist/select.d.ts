@@ -2,6 +2,8 @@ export interface SelectOption {
     value: string;
     label: string;
     disabled?: boolean;
+    /** Heading shown above the first of the consecutive options that share it, like <optgroup>. */
+    group?: string;
 }
 /** Index of the next option that can be picked from `from` in that direction, or `from` when there is none. */
 export declare function stepOption(options: readonly SelectOption[], from: number, direction: 1 | -1): number;

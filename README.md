@@ -104,7 +104,7 @@ import { Select } from '@azrodorza/inkrr/react';
 <label><span>Shelf</span><Select value={shelf} onChange={setShelf} options={[{ value: 's', label: 'Spices' }, { value: 'j', label: 'Jars' }]} /></label>
 ```
 
-`value` is the `value` of one of the options, as with the native field; an option can be `disabled`. `placeholder` shows while nothing is chosen, and `name` (with `defaultValue` instead of `value`) posts the value from a plain form. Arrow keys move in the list, Home and End jump, Enter or Space picks, Escape closes, and typing the first letters goes to the option. For two to four short choices, the segmented control (`.seg`) is still the better pick.
+`value` is the `value` of one of the options, as with the native field; an option can be `disabled`, and consecutive options with the same `group` get that heading above them (as `<optgroup>` does). `placeholder` shows while nothing is chosen, and `name` (with `defaultValue` instead of `value`) posts the value from a plain form. Arrow keys move in the list, Home and End jump, Enter or Space picks, Escape closes, and typing the first letters goes to the option. For two to four short choices, the segmented control (`.seg`) is still the better pick.
 
 ## Without a bundler
 

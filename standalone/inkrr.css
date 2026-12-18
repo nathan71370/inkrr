@@ -280,7 +280,8 @@ button.sticker:hover { transform: rotate(0deg) scale(1.06); }
 @media (prefers-reduced-motion: reduce) { .date-pop { animation: none; } }
 
 /* Drop-down list (in place of <select>): the closed field is the same as .select select, the open list is ours. */
-.select-field { position: relative; display: block; }
+/* min-width: in a grid or flex column the field shrinks and its value is cut with an ellipsis, instead of pushing its neighbours. */
+.select-field { position: relative; display: block; min-width: 0; }
 .form label > span.select-field { font-size: inherit; font-weight: inherit; color: inherit; }
 .select-open { display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 12px 10px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); text-align: left; }
 .select-open:hover:enabled, .select-open[aria-expanded='true'] { border-color: var(--ink); }
@@ -299,6 +300,8 @@ button.sticker:hover { transform: rotate(0deg) scale(1.06); }
 .select-option[aria-selected='true'] { font-weight: 700; }
 .select-option[aria-disabled='true'] { cursor: default; color: var(--muted); opacity: 0.6; }
 .select-check { flex: none; }
+.select-group { padding: 10px 12px 4px; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+.select-group:first-child { padding-top: 4px; }
 @media (max-width: 760px) {
   /* On a phone the list comes up from the bottom, over a scrim. */
   .select-pop-wrap { pointer-events: auto; }
