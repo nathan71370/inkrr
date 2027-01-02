@@ -1,5 +1,5 @@
-// The two round header buttons, side by side: language first, then light/dark.
-//   <div className="top-tools"><LangToggle lang={lang} /><ThemeToggle theme={theme} lang={useLang(lang)} /></div>
+// The round header buttons, side by side: home (when the app has one to go back to), language, then light/dark.
+//   <div className="top-tools"><HomeLink href={home} lang={useLang(lang)} /><LangToggle lang={lang} /><ThemeToggle theme={theme} lang={useLang(lang)} /></div>
 import { useEffect, useId, useRef, useState, useSyncExternalStore } from 'react';
 import { bindDateField, bindSelect, DATE_WORDS, formatDisplay } from './index.ts';
 import type { DateFieldHandle, Lang, LangStore, SelectHandle, SelectOption, Theme, ThemeStore } from './index.ts';
@@ -54,6 +54,19 @@ export function ThemeToggle({ theme, lang = 'en' }: { theme: ThemeStore; lang?: 
         </g>
       </svg>
     </button>
+  );
+}
+
+const HOME_LABELS: Record<Lang, string> = { fr: 'Accueil', en: 'Home' };
+
+/** Home link: a round house that leaves the app for the page all the apps are reached from. Sits first in `.top-tools`. */
+export function HomeLink({ href, lang = 'en', label = HOME_LABELS[lang] }: { href: string; lang?: Lang; label?: string }) {
+  return (
+    <a className="home-link" href={href} aria-label={label} title={label}>
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z" />
+      </svg>
+    </a>
   );
 }
 

@@ -135,6 +135,23 @@ export function bindThemeToggle(store, button, options = {}) {
     const stop = store.subscribe(paint);
     return () => { button.removeEventListener('click', click); stop(); };
 }
+const HOME_LABELS = { fr: 'Accueil', en: 'Home' };
+/** The house of the home link, for pages without React. */
+export const HOME_ICON = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+    '<path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"/></svg>';
+/** Without React: turns a plain `<a class="home-link" href="…">` into the home link (icon and label). `lang` can be a store: the label then follows it. */
+export function bindHomeLink(link, options = {}) {
+    if (!link.querySelector('svg'))
+        link.innerHTML = HOME_ICON;
+    const lang = options.lang;
+    const paint = () => {
+        const label = options.label ?? HOME_LABELS[typeof lang === 'object' ? lang.get() : lang ?? 'en'];
+        link.setAttribute('aria-label', label);
+        link.title = label;
+    };
+    paint();
+    return typeof lang === 'object' ? lang.subscribe(paint) : () => { };
+}
 /** Without React: turns a plain `<button class="lang-toggle">` into the language button. Returns a function that unbinds it. */
 export function bindLangToggle(store, button) {
     const paint = () => {

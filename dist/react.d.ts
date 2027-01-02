@@ -10,6 +10,12 @@ export declare function ThemeToggle({ theme, lang }: {
     theme: ThemeStore;
     lang?: Lang;
 }): import("react").JSX.Element;
+/** Home link: a round house that leaves the app for the page all the apps are reached from. Sits first in `.top-tools`. */
+export declare function HomeLink({ href, lang, label }: {
+    href: string;
+    lang?: Lang;
+    label?: string;
+}): import("react").JSX.Element;
 export interface DateFieldProps {
     /** ISO date (`2026-12-13`) or ''. Leave it out (and use `defaultValue`) for a field the form reads by `name`. */
     value?: string;

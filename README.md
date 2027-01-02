@@ -21,6 +21,7 @@ Neutral black and white, two typefaces, a single coloured element per app, and t
 - **Light and dark**: follows the device until a choice is made, keeps the choice on the device, and is set before first paint so the page never flashes the wrong colour. The new colour grows as a circle from the button.
 - **French and English**: same rule (device first, then the stored choice), with a button that shows the current language and switches to the other in one click.
 - **Both buttons side by side**: `LangToggle` then `ThemeToggle`, in `.top-tools`, on every app.
+- **A way home**: `HomeLink`, a round house before the two buttons, for apps that live behind a common start page. It takes the address; leave it out and there is no button.
 - **A date field**: `DateField` shows and takes dates day first (dd/mm/yyyy) whatever the browser's own locale says, with a calendar in the theme that comes up from the bottom on a phone. Same value as `<input type="date">`, an ISO date.
 - **A drop-down list**: `Select` replaces `<select>`. The closed field looks the same; the open list is drawn in the theme instead of by the browser, and comes up from the bottom on a phone.
 - **Fonts included**: Bricolage Grotesque for titles, Figtree for text, self-hosted through Fontsource.
@@ -80,6 +81,8 @@ function Header() {
 }
 ```
 
+An app reached from a start page can put `<HomeLink href="https://start.example.com" lang={current} />` first in `.top-tools`.
+
 `lang.get()`, `lang.set('fr')` and `lang.subscribe(fn)` are there for your own dictionary code; `theme` has the same three.
 
 ### Date field
@@ -120,7 +123,7 @@ For server-rendered pages with no build step, the package ships a ready-made sty
 </script>
 ```
 
-`bindLangToggle(createLang('myapp'), button)` does the same for a `<button class="lang-toggle">`, and `bindDateField(span, { value, lang, name, onChange })` turns an empty `<span>` into the date field (it returns `update` and `destroy`). `bindSelect(span, { options, value, name, onChange })` does the same for the drop-down list.
+`bindLangToggle(createLang('myapp'), button)` does the same for a `<button class="lang-toggle">`, `bindHomeLink(link, { lang })` fills an `<a class="home-link" href="…">`, and `bindDateField(span, { value, lang, name, onChange })` turns an empty `<span>` into the date field (it returns `update` and `destroy`). `bindSelect(span, { options, value, name, onChange })` does the same for the drop-down list.
 
 ## The rules
 

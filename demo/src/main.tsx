@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { createLang, createTheme } from '@azrodorza/inkrr';
-import { DateField, LangToggle, Select, ThemeToggle, useLang } from '@azrodorza/inkrr/react';
+import { DateField, HomeLink, LangToggle, Select, ThemeToggle, useLang } from '@azrodorza/inkrr/react';
 import '@azrodorza/inkrr/index.css';
 import './demo.css';
 
@@ -52,7 +52,7 @@ function App() {
         <header className="top">
           <h1>{t.title}</h1>
           <span className="pill">{t.count}</span>
-          <div className="top-tools"><LangToggle lang={lang} /><ThemeToggle theme={theme} lang={l} /></div>
+          <div className="top-tools"><HomeLink href="#" lang={l} /><LangToggle lang={lang} /><ThemeToggle theme={theme} lang={l} /></div>
         </header>
         <div className="demo-cols">
           <div className="page">

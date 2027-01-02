@@ -41,5 +41,12 @@ export declare function bindThemeToggle(store: ThemeStore, button: HTMLElement, 
     lang?: Lang;
     labels?: Record<Theme, string>;
 }): () => void;
+/** The house of the home link, for pages without React. */
+export declare const HOME_ICON: string;
+/** Without React: turns a plain `<a class="home-link" href="…">` into the home link (icon and label). `lang` can be a store: the label then follows it. */
+export declare function bindHomeLink(link: HTMLElement, options?: {
+    lang?: Lang | LangStore;
+    label?: string;
+}): () => void;
 /** Without React: turns a plain `<button class="lang-toggle">` into the language button. Returns a function that unbinds it. */
 export declare function bindLangToggle(store: LangStore, button: HTMLElement): () => void;
